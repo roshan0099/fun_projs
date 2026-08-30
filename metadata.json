@@ -1,0 +1,5 @@
+{
+  "name": "Word Search Quest",
+  "description": "An interactive, animated word search puzzle game with 10 words per round across multiple themes, fluid touch controls, and celebratory effects.",
+  "requestFramePermissions": []
+}
