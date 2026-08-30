@@ -123,7 +123,11 @@ export const CATEGORIES: CategoryInfo[] = [
   }
 ];
 
-export function getRandomWordsForCategory(categoryId: string, count: number = 10): string[] {
+export function getRandomWordsForCategory(
+  categoryId: string,
+  maxLen: number = 11,
+  count: number = 10
+): string[] {
   const category = CATEGORIES.find(c => c.id === categoryId) || CATEGORIES[0];
   const shuffled = [...category.words].sort(() => Math.random() - 0.5);
   
@@ -131,7 +135,7 @@ export function getRandomWordsForCategory(categoryId: string, count: number = 10
   const uniqueWords: string[] = [];
   for (const word of shuffled) {
     const clean = word.toUpperCase().replace(/[^A-Z]/g, '');
-    if (clean.length >= 3 && clean.length <= 11 && !uniqueWords.includes(clean)) {
+    if (clean.length >= 3 && clean.length <= maxLen && !uniqueWords.includes(clean)) {
       uniqueWords.push(clean);
       if (uniqueWords.length === count) break;
     }
@@ -139,3 +143,4 @@ export function getRandomWordsForCategory(categoryId: string, count: number = 10
   
   return uniqueWords;
 }
+

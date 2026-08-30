@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { CategoryId, CategoryInfo, DifficultyLevel, FoundWordData, CellCoord, PlacedWord } from './types';
 import { CATEGORIES, getRandomWordsForCategory } from './utils/wordLists';
-import { generateWordSearchPuzzle } from './utils/generator';
+import { generateWordSearchPuzzle, getGridSizeForDifficulty } from './utils/generator';
 import { sounds } from './utils/sound';
 import { Header } from './components/Header';
 import { WordSearchGrid } from './components/WordSearchGrid';
@@ -42,9 +42,10 @@ export default function App() {
 
   // Start / Reset a New Puzzle Round
   const startNewPuzzle = useCallback(
-    (newCatId: CategoryId = categoryId, newDiff: DifficultyLevel = difficulty) => {
-      // Get 10 words for selected category
-      const words10 = getRandomWordsForCategory(newCatId, 10);
+    (newCatId: CategoryId, newDiff: DifficultyLevel) => {
+      // Get 10 words for selected category fitting the grid size for this difficulty
+      const size = getGridSizeForDifficulty(newDiff);
+      const words10 = getRandomWordsForCategory(newCatId, size, 10);
       const puzzle = generateWordSearchPuzzle(words10, newDiff);
 
       setCategoryId(newCatId);
@@ -60,7 +61,7 @@ export default function App() {
       setHintCell(null);
       setIsVictoryOpen(false);
     },
-    [categoryId, difficulty]
+    []
   );
 
   // Initialize first game on mount
@@ -286,6 +287,7 @@ export default function App() {
         timeSeconds={timerSeconds}
         hintsUsed={hintsUsed}
         category={currentCategory}
+        difficulty={difficulty}
         onPlayAgain={() => startNewPuzzle(categoryId, difficulty)}
         onNextCategory={handleNextCategory}
         onChangeCategory={() => {

@@ -33,6 +33,7 @@ export const Header: React.FC<HeaderProps> = ({
   hintsLeft,
   streak,
   soundEnabled,
+  difficulty,
   onOpenCategoryModal,
   onOpenHowToPlay,
   onToggleSound,
@@ -117,7 +118,7 @@ export const Header: React.FC<HeaderProps> = ({
           </span>
           <div className="min-w-0 flex-1">
             <div className="text-[10px] text-zinc-500 font-semibold uppercase tracking-wider leading-none truncate">
-              Theme
+              Theme • {difficulty.charAt(0).toUpperCase() + difficulty.slice(1)}
             </div>
             <div className="text-xs font-bold text-zinc-100 truncate group-hover:text-amber-300 transition-colors">
               {category.name}

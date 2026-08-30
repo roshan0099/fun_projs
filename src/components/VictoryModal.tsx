@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { motion } from 'motion/react';
 import confetti from 'canvas-confetti';
 import { Trophy, Star, RotateCcw, ArrowRight, Compass, Clock, Sparkles } from 'lucide-react';
-import { CategoryInfo } from '../types';
+import { CategoryInfo, DifficultyLevel } from '../types';
 import { formatTime } from '../utils/generator';
 
 interface VictoryModalProps {
@@ -10,6 +10,7 @@ interface VictoryModalProps {
   timeSeconds: number;
   hintsUsed: number;
   category: CategoryInfo;
+  difficulty: DifficultyLevel;
   onPlayAgain: () => void;
   onNextCategory: () => void;
   onChangeCategory: () => void;
@@ -20,6 +21,7 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({
   timeSeconds,
   hintsUsed,
   category,
+  difficulty,
   onPlayAgain,
   onNextCategory,
   onChangeCategory,
@@ -82,7 +84,7 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({
           Puzzle Solved!
         </h2>
         <p className="text-zinc-400 text-xs sm:text-sm mb-4">
-          You discovered all 10 words in <span className="text-amber-300 font-semibold">{category.name}</span>
+          You discovered all 10 words in <span className="text-amber-300 font-semibold">{category.name} ({difficulty.charAt(0).toUpperCase() + difficulty.slice(1)})</span>
         </p>
 
         {/* Stars Rating */}

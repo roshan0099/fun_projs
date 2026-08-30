@@ -32,7 +32,7 @@ export const ALL_8_DIRECTIONS: GridDirection[] = [
 export function getGridSizeForDifficulty(difficulty: DifficultyLevel): number {
   switch (difficulty) {
     case 'easy':
-      return 11;
+      return 10;
     case 'medium':
       return 12;
     case 'hard':
